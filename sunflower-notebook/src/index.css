@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CSS 变量 - 主题系统 */
+:root {
+  /* 主色调 - 向日葵黄 */
+  --bg-primary: #FFF9C4;
+  --bg-secondary: #FFFDE7;
+  --bg-editor: #FFFFFF;
+  --bg-preview: #FFFFFF;
+  --bg-sidebar: #FFFDE7;
+  
+  /* 点缀色 - 清新绿 */
+  --accent-primary: #8BC34A;
+  --accent-hover: #7CB342;
+  --accent-light: #DCEDC8;
+  --accent-dark: #689F38;
+  
+  /* 文字颜色 */
+  --text-primary: #1a1a1a;
+  --text-secondary: #4a4a4a;
+  --text-muted: #757575;
+  --text-light: #9e9e9e;
+  
+  /* 边框颜色 */
+  --border-light: #f0e6c8;
+  --border-medium: #e0d4a8;
+  
+  /* 阴影 */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* 暗色主题（预留） */
+[data-theme='dark'] {
+  --bg-primary: #1a1a1a;
+  --bg-secondary: #242424;
+  --bg-editor: #1e1e1e;
+  --bg-preview: #1e1e1e;
+  --bg-sidebar: #242424;
+  
+  --accent-primary: #66bb6a;
+  --accent-hover: #81c784;
+  --accent-light: #2e7d32;
+  --accent-dark: #4caf50;
+  
+  --text-primary: #ffffff;
+  --text-secondary: #e0e0e0;
+  --text-muted: #9e9e9e;
+  --text-light: #757575;
+  
+  --border-light: #333333;
+  --border-medium: #444444;
+  
+  --shadow-sm: 0 1px 2px rgba(255, 255, 255, 0.05);
+  --shadow-md: 0 4px 6px rgba(255, 255, 255, 0.07);
+  --shadow-lg: 0 10px 15px rgba(255, 255, 255, 0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+}
+
+/* 自定义滚动条样式 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent-light);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-primary);
+}
+
+/* 通用工具类 */
+.sunflower-gradient {
+  background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+}
+
+.fresh-gradient {
+  background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-hover) 100%);
+}
+
+/* CodeMirror 编辑器强制白色背景 */
+.cm-editor,
+.cm-editor .cm-scroller,
+.cm-editor .cm-content,
+.cm-editor .cm-line,
+.cm-editor .cm-gutters {
+  background-color: #FFFFFF !important;
+}
+
+.cm-editor .cm-gutters {
+  background-color: #FFFDE7 !important;
+  color: #757575 !important;
+}
+
+.cm-editor .cm-content,
+.cm-editor .cm-line,
+.cm-editor .cm-cursor {
+  color: #000000 !important;
+}
+
+.cm-editor .cm-cursor {
+  border-left-color: #000000 !important;
+}
+
+.cm-editor .cm-content {
+  color: var(--text-primary);
+}
